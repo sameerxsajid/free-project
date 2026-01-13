@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Crystalline</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(90deg, var(--primary-purple), var(--dark-purple));
+            --primary-color: #C89D7C;
+            --secondary-color: #ffd700;
+            --dark-bg: linear-gradient(90deg,var(--primary-purple), var(--light-purple), var(--dark-purple));
+            --dark-purple: #6A0DAD;
+            --primary-purple: #4B0082;
+            --light-purple: #9370DB;
+            --very-light-purple: #E6E6FA;
+            --text-light: #f1f1f1;
+            --text-dark: #333;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: var(--dark-bg);
+            min-height: 100vh;
+            color: var(--text-light);
+            padding-top: 80px;
+        }
+        
+        /* === UPDATED NAVBAR === */
+        .navbar {
+            background: linear-gradient(90deg, var(--primary-purple), var(--dark-purple));
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            color: var(--secondary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            color: white;
+            letter-spacing: 1px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .nav-link {
+            color: #f1f1f1;
+            margin-right: 12px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color);
+        }
+
+        .offer-btn {
+            background: var(--secondary-color);
+            color: #000;
+            border-radius: 20px;
+            padding: 6px 15px;
+            font-weight: 600;
+        }
+
+        .offer-btn:hover {
+            background: white;
+            color: var(--primary-purple);
+        }
+
+        /* === CART BUTTON IN HEADER === */
+        .cart-header-btn {
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: white;
+            border: none;
+            white-space: nowrap;
+            margin-left: 15px;
+        }
+
+        .cart-header-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .cart-header-icon {
+            font-size: 18px;
+            color: var(--secondary-color);
+        }
+
+        #headerCartCount {
+            background: linear-gradient(90deg, #ff416c, #ff4b2b);
+            color: white;
+            border-radius: 50%;
+            min-width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* === CONTACT HEADER === */
+        .contact-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1518834103328-93d45986dce1?w=1200&h=400&fit=crop');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .contact-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        /* === CONTACT CONTENT === */
+        .contact-content {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        /* Contact Information */
+        .contact-info {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 40px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .contact-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            min-width: 40px;
+            text-align: center;
+        }
+        
+        .contact-details h4 {
+            color: var(--text-light);
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+        
+        .contact-details p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+        
+        /* Contact Form */
+        .contact-form-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 40px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.1);
+        }
+        
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(45deg, #9d4edd, #00b4d8);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(45deg, #00b4d8, #9d4edd);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Store Location */
+        .store-location {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 40px;
+        }
+        
+        .store-map {
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            margin-top: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .map-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .map-static {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .map-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(106, 13, 173, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .map-overlay i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        /* Location Tabs */
+        .location-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .location-tab {
+            padding: 10px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 30px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .location-tab.active {
+            background: var(--secondary-color);
+            color: var(--primary-purple);
+        }
+        
+        .location-tab:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .location-info {
+            margin-top: 20px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .location-info h4 {
+            color: var(--text-light);
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .location-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 40px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 20px;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .faq-question {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+        
+        /* === FOOTER === */
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 40px 20px;
+            margin-top: 50px;
+            text-align: center;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+        
+        .social-icons a:hover {
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .contact-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .contact-info, .contact-form-container {
+                padding: 30px 20px;
+            }
+            
+            .contact-title {
+                font-size: 1.8rem;
+            }
+            
+            .store-map {
+                height: 300px;
+            }
+            
+            .location-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .contact-header {
+                padding: 60px 15px;
+            }
+            
+            .contact-header h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-content {
+                padding: 20px 15px;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- UPDATED NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+            <div class="logo-icon">
+                <i class="fas fa-gem"></i>
+            </div>
+            CRYSTALLINE
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto text-center">
+                <li class="nav-item"><a class="nav-link" href="Home.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                <li class="nav-item"><a class="nav-link offer-btn" href="offers.html">Special Offer</a></li>
+                <li class="nav-item"><a class="nav-link" href="new.html">New Arrival</a></li>
+                <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                <li class="nav-item"><a class="nav-link active" href="contact.html">Contact Us</a></li>
+            </ul>
+            <!-- Cart Button in Navbar -->
+            <button class="cart-header-btn" id="cartIcon">
+                <i class="fas fa-shopping-cart cart-header-icon"></i>
+                <span class="cart-text">Cart</span>
+                <span id="headerCartCount">0</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div class="contact-header">
+    <h1>Contact Us</h1>
+</div>
+
+<div class="contact-content">
+    <div class="contact-grid">
+        <div class="contact-info">
+            <h2 class="contact-title">Get In Touch</h2>
+            
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="contact-details">
+                    <h4>Main Store (DHA, Karachi)</h4>
+                    <p>Plot No. 23/C, Zamzama Commercial Area<br>
+                       Phase V, DHA<br>
+                       Karachi, Pakistan<br>
+                       <span style="color: var(--secondary-color); font-size: 0.9rem;">
+                           <i class="fas fa-map-pin"></i> GPS: 24.8138° N, 67.0489° E
+                       </span>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="contact-details">
+                    <h4>Branch (Clifton, Karachi)</h4>
+                    <p>Shop No. 45, Ocean Mall<br>
+                       Clifton Road, Block 5<br>
+                       Karachi, Pakistan<br>
+                       <span style="color: var(--secondary-color); font-size: 0.9rem;">
+                           <i class="fas fa-map-pin"></i> GPS: 24.8170° N, 67.0315° E
+                       </span>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <div class="contact-details">
+                    <h4>Call Us</h4>
+                    <p>+92 21 3586 4721 (Landline)<br>
+                       +92 321 1234567 (WhatsApp/Viber)<br>
+                       Monday - Saturday: 10AM - 8PM<br>
+                       Sunday: 12PM - 6PM</p>
+                </div>
+            </div>
+            
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="contact-details">
+                    <h4>Email Us</h4>
+                    <p>info@crystalline.pk<br>
+                       support@crystalline.pk<br>
+                       wholesale@crystalline.pk<br>
+                       <span style="color: var(--secondary-color);">Response within 24 hours</span></p>
+                </div>
+            </div>
+            
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="contact-details">
+                    <h4>Store Hours</h4>
+                    <p>Main Store (DHA): 10AM - 9PM<br>
+                       Clifton Branch: 11AM - 8PM<br>
+                       <span style="color: var(--secondary-color);">Open 7 days a week</span></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-form-container">
+            <h2 class="contact-title">Send Us a Message</h2>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="city">City *</label>
+                    <select id="city" class="form-control" required>
+                        <option value="">Select your city</option>
+                        <option value="karachi">Karachi</option>
+                        <option value="lahore">Lahore</option>
+                        <option value="islamabad">Islamabad/Rawalpindi</option>
+                        <option value="multan">Multan</option>
+                        <option value="faisalabad">Faisalabad</option>
+                        <option value="other">Other City</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Subject *</label>
+                    <select id="subject" class="form-control" required>
+                        <option value="">Select a subject</option>
+                        <option value="general">General Inquiry</option>
+                        <option value="order">Order Status</option>
+                        <option value="product">Product Question</option>
+                        <option value="wholesale">Wholesale Inquiry</option>
+                        <option value="delivery">Delivery Query</option>
+                        <option value="workshop">Crystal Workshop</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" class="form-control" placeholder="Type your message here..." required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="store-location">
+        <h2 class="contact-title">Our Locations in Karachi</h2>
+        <p>Visit our stores in Karachi to experience the energy of crystals in person.</p>
+        
+        <div class="location-tabs">
+            <button class="location-tab active" onclick="showLocation('dha')">
+                <i class="fas fa-store"></i> DHA Main Store
+            </button>
+            <button class="location-tab" onclick="showLocation('clifton')">
+                <i class="fas fa-store"></i> Clifton Branch
+            </button>
+            <button class="location-tab" onclick="showLocation('bahadurabad')">
+                <i class="fas fa-store"></i> Bahadurabad (Coming Soon)
+            </button>
+        </div>
+        
+        <div class="store-map">
+            <div id="map" class="map-container">
+                <!-- Static Google Maps Image for DHA -->
+                <img src="https://maps.googleapis.com/maps/api/staticmap?center=24.8138,67.0489&zoom=14&size=800x400&scale=1&markers=color:purple%7Clabel:S%7C24.8138,67.0489&markers=color:blue%7Clabel:S%7C24.8170,67.0315&key=AIzaSyCQqL8-5Fy5p5p5p5p5p5p5p5p5p5p5p5p5p" 
+                     alt="Crystalline Store Locations in Karachi" class="map-static" id="mapImage">
+                <div class="map-overlay">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h4>Crystalline Stores - Karachi</h4>
+                    <p>Click on the tabs above to view different locations</p>
+                    <div style="margin-top: 10px; display: flex; gap: 15px; justify-content: center;">
+                        <span style="color: purple; font-size: 0.9rem;">● DHA Main Store</span>
+                        <span style="color: blue; font-size: 0.9rem;">● Clifton Branch</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="location-info" id="locationInfo">
+            <h4><i class="fas fa-map-marker-alt" style="color: purple;"></i> Crystalline - DHA Main Store</h4>
+            <p><strong>Address:</strong> Plot No. 23/C, Zamzama Commercial Area, Phase V, DHA, Karachi</p>
+            <p><strong><i class="fas fa-phone"></i> Phone:</strong> +92 21 3586 4721 | <strong><i class="fas fa-clock"></i> Hours:</strong> 10AM - 9PM (Daily)</p>
+            <p><strong><i class="fas fa-car"></i> Parking:</strong> Available in front of store</p>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="location-card">
+                    <h5><i class="fas fa-directions"></i> How to Reach DHA Store:</h5>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>From Sea View: Take Khayaban-e-Shamsheer towards DHA Phase V</li>
+                        <li>From Clifton: Take Khayaban-e-Ittehad</li>
+                        <li>Nearest Landmark: Near Zamzama Park</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="location-card">
+                    <h5><i class="fas fa-info-circle"></i> Store Features:</h5>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>Crystal Healing Consultation</li>
+                        <li>Free Parking Available</li>
+                        <li>Wheelchair Accessible</li>
+                        <li>Gift Wrapping Service</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="faq-section">
+        <h2 class="contact-title">Frequently Asked Questions</h2>
+        
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>What are your delivery times and charges in Karachi?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p><strong>Within Karachi:</strong><br>
+                • Free delivery for orders above PKR 5,000 in DHA/Clifton<br>
+                • Same-day delivery (orders before 2 PM): PKR 300<br>
+                • Next-day delivery: PKR 200<br>
+                • Standard delivery (2-3 days): PKR 150</p>
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Do you offer crystal consultation services?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Yes! We have certified crystal healers available at our DHA store:<br>
+                • Free basic consultation (15 mins)<br>
+                • Detailed crystal reading: PKR 1,500 (30 mins)<br>
+                • Chakra balancing session: PKR 3,000 (45 mins)<br>
+                <em>Appointments recommended - Call to book</em></p>
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Do you organize crystal workshops?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Yes! We conduct monthly workshops:<br>
+                • Crystal Basics: PKR 2,000<br>
+                • Crystal Grid Making: PKR 3,500<br>
+                • Crystal Healing Certification: PKR 15,000<br>
+                Follow our Instagram @crystalline.pk for workshop schedules.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>What payment methods do you accept?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>We accept:<br>
+                • Cash on Delivery (Karachi/Lahore/Islamabad)<br>
+                • Credit/Debit Cards (Visa/MasterCard)<br>
+                • Bank Transfer<br>
+                • Easypaisa/JazzCash<br>
+                • PayPal (for international orders)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2024 Crystalline Pakistan. All rights reserved.</p>
+        <div class="social-icons">
+            <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <p style="margin-top: 15px; font-size: 0.9rem; color: rgba(255,255,255,0.7);">
+            <i class="fas fa-map-marker-alt"></i> Karachi, Pakistan | 
+            <i class="fas fa-phone"></i> +92 21 3586 4721 | 
+            <i class="fas fa-envelope"></i> info@crystalline.pk
+        </p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Cart functionality
+    let cart = JSON.parse(localStorage.getItem('crystalline_cart')) || {
+        items: [],
+        total: 0,
+        count: 0
+    };
+
+    document.getElementById('headerCartCount').textContent = cart.count;
+
+    // Cart button
+    document.getElementById('cartIcon').addEventListener('click', function() {
+        showNotification('Visit our Products page to add items to your cart');
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+            navbar.style.boxShadow = '0 4px 10px rgba(0, 0, 0, 0.3)';
+        } else {
+            navbar.style.boxShadow = 'none';
+        }
+    });
+    
+    // Location switching function
+    function showLocation(locationType) {
+        // Update active tab
+        document.querySelectorAll('.location-tab').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        event.target.classList.add('active');
+        
+        const mapImage = document.getElementById('mapImage');
+        const locationInfo = document.getElementById('locationInfo');
+        
+        if (locationType === 'dha') {
+            // DHA location map
+            mapImage.src = "https://maps.googleapis.com/maps/api/staticmap?center=24.8138,67.0489&zoom=15&size=800x400&scale=1&markers=color:purple%7Clabel:S%7C24.8138,67.0489";
+            
+            locationInfo.innerHTML = `
+                <h4><i class="fas fa-map-marker-alt" style="color: purple;"></i> Crystalline - DHA Main Store</h4>
+                <p><strong>Address:</strong> Plot No. 23/C, Zamzama Commercial Area, Phase V, DHA, Karachi</p>
+                <p><strong><i class="fas fa-phone"></i> Phone:</strong> +92 21 3586 4721 | <strong><i class="fas fa-clock"></i> Hours:</strong> 10AM - 9PM (Daily)</p>
+                <p><strong><i class="fas fa-car"></i> Parking:</strong> Available in front of store</p>
+                <p><strong><i class="fas fa-map-marker"></i> Coordinates:</strong> 24.8138° N, 67.0489° E</p>
+            `;
+            
+        } else if (locationType === 'clifton') {
+            // Clifton location map
+            mapImage.src = "https://maps.googleapis.com/maps/api/staticmap?center=24.8170,67.0315&zoom=15&size=800x400&scale=1&markers=color:blue%7Clabel:S%7C24.8170,67.0315";
+            
+            locationInfo.innerHTML = `
+                <h4><i class="fas fa-map-marker-alt" style="color: blue;"></i> Crystalline - Clifton Branch</h4>
+                <p><strong>Address:</strong> Shop No. 45, Ocean Mall, Clifton Road, Block 5, Karachi</p>
+                <p><strong><i class="fas fa-phone"></i> Phone:</strong> +92 21 3536 8921 | <strong><i class="fas fa-clock"></i> Hours:</strong> 11AM - 8PM (Daily)</p>
+                <p><strong><i class="fas fa-mall"></i> Location:</strong> Ocean Mall, Ground Floor</p>
+                <p><strong><i class="fas fa-map-marker"></i> Coordinates:</strong> 24.8170° N, 67.0315° E</p>
+            `;
+            
+        } else if (locationType === 'bahadurabad') {
+            // Bahadurabad coming soon
+            mapImage.src = "https://maps.googleapis.com/maps/api/staticmap?center=24.8607,67.0643&zoom=14&size=800x400&scale=1&markers=color:gold%7Clabel:CS%7C24.8607,67.0643";
+            
+            locationInfo.innerHTML = `
+                <h4><i class="fas fa-map-marker-alt" style="color: gold;"></i> Crystalline - Bahadurabad (Coming Soon)</h4>
+                <p><strong>Address:</strong> Shop No. 12, Bahadurabad Commercial Area, Karachi</p>
+                <p><strong><i class="fas fa-calendar-alt"></i> Opening:</strong> December 2024</p>
+                <p><strong><i class="fas fa-bell"></i> Notify Me:</strong> <button class="btn btn-sm" style="background: var(--secondary-color); color: var(--primary-purple); padding: 5px 15px; border-radius: 20px; border: none; margin-left: 10px;" onclick="subscribeNotification()">Subscribe for Updates</button></p>
+                <p><strong><i class="fas fa-map-marker"></i> Coordinates:</strong> 24.8607° N, 67.0643° E</p>
+            `;
+        }
+    }
+    
+    // Subscribe for updates function
+    function subscribeNotification() {
+        const email = prompt("Enter your email to get notified when our Bahadurabad store opens:");
+        if (email) {
+            showNotification(`Thank you! We'll notify you at ${email} when our Bahadurabad store opens.`);
+        }
+    }
+    
+    // Contact form submission
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        const city = document.getElementById('city').value;
+        
+        const submitBtn = this.querySelector('.submit-btn');
+        const originalText = submitBtn.innerHTML;
+        
+        submitBtn.innerHTML = '<i class="fas fa-check"></i> Message Sent Successfully!';
+        submitBtn.style.background = 'linear-gradient(45deg, #4CAF50, #8BC34A)';
+        
+        // Get city name for display
+        const cityNames = {
+            'karachi': 'Karachi',
+            'lahore': 'Lahore', 
+            'islamabad': 'Islamabad/Rawalpindi',
+            'multan': 'Multan',
+            'faisalabad': 'Faisalabad',
+            'other': 'your city'
+        };
+        
+        const cityName = cityNames[city] || 'your city';
+        
+        showNotification(`Thank you ${name}! We've received your message from ${cityName}. Our team will contact you at ${phone} within 24 hours.`);
+        
+        this.reset();
+        
+        setTimeout(() => {
+            submitBtn.innerHTML = originalText;
+            submitBtn.style.background = 'linear-gradient(45deg, #9d4edd, #00b4d8)';
+        }, 3000);
+    });
+    
+    // FAQ toggle functionality
+    document.querySelectorAll('.faq-question').forEach(question => {
+        question.addEventListener('click', function() {
+            const faqItem = this.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // If the clicked item wasn't active, open it
+            if (!isActive) {
+                faqItem.classList.add('active');
+                this.querySelector('i').style.transform = 'rotate(180deg)';
+            } else {
+                this.querySelector('i').style.transform = 'rotate(0deg)';
+            }
+        });
+    });
+    
+    // Initialize FAQ chevrons
+    document.querySelectorAll('.faq-question i').forEach(icon => {
+        icon.style.transition = 'transform 0.3s ease';
+    });
+    
+    // Notification function
+    function showNotification(message) {
+        const notification = document.createElement('div');
+        notification.style.cssText = `
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #9d4edd, #00b4d8);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 10000;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            max-width: 400px;
+        `;
+        notification.textContent = message;
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+            notification.style.transform = 'translateX(0)';
+        }, 10);
+        
+        setTimeout(() => {
+            notification.style.transform = 'translateX(150%)';
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 300);
+        }, 5000);
+    }
+</script>
+</body>
+</html>
